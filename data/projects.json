@@ -4,7 +4,7 @@
         "name": "Baby Blanket",
         "craft_type": "Blanket",
         "target_rows": 40,
-        "current_row": 0,
+        "current_row": 15,
         "status": "In Progress",
         "hook_size": "4.0 mm",
         "notes": ""
@@ -19,13 +19,12 @@
         "hook_size": "4",
         "notes": "Its custom made from youtube tutorial"
     },
-    
     {
         "project_id": "1",
         "name": "Snuggle Bunny Amigurumi",
         "craft_type": "Toy",
         "target_rows": 18,
-        "current_row": 12,
+        "current_row": 13,
         "status": "In Progress",
         "hook_size": "6.0 mm",
         "notes": "Head complete up to row 12. Insert 16mm safety eyes between rows 7-8 before closing."

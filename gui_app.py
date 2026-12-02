@@ -44,8 +44,6 @@ title.pack(pady=5)
 # Visual listbox of projects
 project_listbox = tk.Listbox(tab_projects, height = 7, width= 70, font= ("Courier", 9))
 project_listbox.pack(padx=10, pady= 5)
-button_delete = tk.Button(tab_projects, text = "Delete selected project", font=("Arial", 9, "bold"), bg = "#f8d7da", fg ="#842029", commmand= delete_p_click)
-button_delete.pack(pady=4)
 
 separator_project = ttk.Separator(tab_projects, orient = "horizontal")
 separator_project.pack(fill = "x", padx = 15, pady= 10)
@@ -134,7 +132,7 @@ def delete_p_click():
     index = selected_index[0]
     target_project = project_list[index]
 
-    confirm = messagebox.askeysno("Confirm Delete", f"Are you sure you want to delete '{target_project.name}'?")
+    confirm = messagebox.askyesno("Confirm Delete", f"Are you sure you want to delete '{target_project.name}'?")
     if confirm:
         # Remove from the python list
         del project_list[index]
@@ -146,7 +144,8 @@ def delete_p_click():
 #4. For attaching button comand and run
 button = tk.Button(tab_projects, text="Add Project", font=("Arial", 10, "bold"), bg="#d1e7dd", command=add_p_click)
 button.pack(pady=10)
-
+delete_button = tk.Button(tab_projects, text = "Delete Selected Project", font = ("Arial",9, "bold"), bg="#f8d7da", fg = "#842029", command= delete_p_click)
+delete_button.pack(pady=4)
 
 #Active row counter and logic
 counter_title = tk.Label(tab_counter, text = "Active Row Counter", font =("Arial", 14, "bold"))
