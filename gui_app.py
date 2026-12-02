@@ -38,6 +38,9 @@ tab_counter = tk.Frame(notebook)
 notebook.add(tab_counter, text = " Row Counter ")
 tab_calculator = tk.Frame(notebook)
 notebook.add(tab_calculator, text = " Calculators ")
+tab_patterns = tk.Frame(notebook)
+notebook.add(tab_patterns, text = " Free Pattern Tutorials")
+
 
 title = tk.Label(tab_projects, text = "Your Saved Projects", font=("Arial", 14, "bold"))
 title.pack(pady=5)
@@ -307,8 +310,63 @@ def calculation_time():
 
 tk.Button(time_frame, text = "Estimate", command = calculation_time, bg ="#e2e3e5").grid(row=0,column= 4, padx=5, pady=2)
 
+# Pattern tutorials and search 
+tut_title = tk.Label(tab_patterns, text = "Free Pattern Tutorials and Guides", font=("Arial", 14, "bold"))
+tut_title.pack(pady=4)
+# Search bar for patterns
+search_frame = tk.Frame(tab_patterns)
+search_frame.pack(pady=3)
+
+tk.Label(search_frame, text ="Search Pattern: ").grid(row=0, column=0, padx=4)
+entry_tut_search= tk.Entry(search_frame, width = 22)
+entry_tut_search.grid(row=0, column=1, padx=4)
+content_frame = tk.Frame(tab_patterns)
+content_frame.pack(fill="both", expand=True, padx=10, pady=5)
+
+patterns_listbox = tk.Listbox(content_frame, width=32, height= 18, font=("Arial", 9))
+patterns_listbox.pack(side="left",fill="y", padx=5)
+
+# display box picture and instructions
+display_frame = tk.Frame(content_frame, bd = 1, relief = "sunken", bg="#ffffff")
+display_frame.pck(side = "right", fill= "both", padx =5)
+
+image_label = tk.label(display_frame, text = "[Select a pattern to view tutorial.]",bg= "#ffffff", font=("Arial", 10, "italic"))
+image_label.pack(pady=6)
+
+guide_text = tk.Text(display_frame, wrap= "word", width = 42, height= 14, font = ("Arial", 9), bd = 0, bg = "#ffffff")
+guide_text.pack(fill="both", expand=True, padx = 8, pady = 4)
+current_photo = None
+
+def pattern_details(event = None):
+# Will trigger when the ijuser will click the pattern in the list 
+    global current_photo
+    selected_indices = patterns_listbox.curselection()
+    if not selected_indices:
+        return
+    chosen_title = patterns_listbox.get(selected_indices[0])
+
+# For finding the matching tutorials in the list 
+    chosen_pattern = None
+    for p in storage.patterns:
+        if p["name"]in choosen_title:
+            chosen_pattern = p
+            break
+
+    if chosen_pattern:
+        guide_text.delete("1.0, tk.END")
+        header = f"==={chosen_pattern['name'].upper()}===\n"
+        header +=f"Type:{chosen_pattern['type']} | Hook: {chosen_pattern['hook']}\n"
+        header += f"Gauge: {chosen_pattern['gauge']}\n"
+        header += f"-" *40 +"\n\n"
+        guide_text.insert(tk.END, header + chosen_pattern["guide"].lower().replace(" ", "_") + "+png")
+        try:
+            current_photo = tk.PhotoImage(file = image_filename)
+            imege_label.config(image = current_photo, text = "")
+        except Exception as e:
+            image_label.config(image="", text=f"[ 📷 {chosen_pattern['name']} ]", font=("Arial", 11, "bold"), fg="#2c3e50")
+
+
 refresh_project_listbox()
 if __name__ =="__main__":
     root.mainloop()
-
 
