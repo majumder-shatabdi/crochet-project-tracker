@@ -10,7 +10,7 @@ and final code implementations were independently written, tested, and verified 
 
 — Shatabdi Majumder
 """
-
+import os
 import tkinter as tk
 from tkinter import ttk, messagebox
 import storage
@@ -22,6 +22,11 @@ calculate_muffler_chain,
 estimate_crafting_time
 )
 from models import Project
+try:
+    from PIL import Image, ImageTk
+    HAS_PIL = True
+except ImportError:
+    HAS_PIL = False
 # Setup and data loading
 root = tk.Tk()
 root.title("StichCraft - Crochet Assistant")
@@ -310,63 +315,82 @@ def calculation_time():
 
 tk.Button(time_frame, text = "Estimate", command = calculation_time, bg ="#e2e3e5").grid(row=0,column= 4, padx=5, pady=2)
 
-# Pattern tutorials and search 
-tut_title = tk.Label(tab_patterns, text = "Free Pattern Tutorials and Guides", font=("Arial", 14, "bold"))
-tut_title.pack(pady=4)
-# Search bar for patterns
-search_frame = tk.Frame(tab_patterns)
-search_frame.pack(pady=3)
+#Free pattern tutorials
+Pattern_tutorial= [
+    {"name: = "Mellow Brushed Beanie","
+    ""type": "Hat",
+    "hook_size": "5.5 mm",
+    "gauge": "13 sts x 16 rows = 10x 10 cm",
+    "guide": (
+        "Size: S (49 cm),"
+        "M (55cm), L (61 cm),\n"
+        "Materials": Brushed Alpaca (50g = 110 m), 5.5 mm hook \n\n"
+        "Instructions" : \n
+        "1. Cast-on: Chain 64 (72) 80 in color A. Join in Round with a slip stitch, being careful not to twist the chain. Place a stitch marker to mark the beginning of the round.\n"
+        "2. Work single crochet in spiral for 7 horizontal stripes (approx 13 cm)\n"
+        "3. Decrease roud: @ stiches evenly  = 60 (72) 78 stich.\n"
+        "4. Crown: Work *2 single crochet together*in marked stripes until 6 stich remain.\n
+        "5. Cut yarn, thread through 6 stich, pull tight and weave in ends.\n"
 
-tk.Label(search_frame, text ="Search Pattern: ").grid(row=0, column=0, padx=4)
-entry_tut_search= tk.Entry(search_frame, width = 22)
-entry_tut_search.grid(row=0, column=1, padx=4)
-content_frame = tk.Frame(tab_patterns)
-content_frame.pack(fill="both", expand=True, padx=10, pady=5)
+    )},
+    {"name: "Retro Circles Granny Blanket",
+     "type": "Blanket",
+     "hook": "5.0 mm",
+     "gauge": (
+         "SIZE: 100 cm X 132 cm (39 x 52 inches)\n"
+         "GRID: Requires 80 squares (8 across x 10 down).\n\n"
+         "SQUARE INSTRUCTIONS:\n"
+         "1. Circle: Magic Ring, 12 double crochet (dc) in ring, join with slip stitch (sl st) to first dc.Work 3 rounds contrasting colors\n"
+         "2. Squaring Off": In Round 4, work [3 tripple crochet, chain 2, 3 triple crochet] in four corners.\n
+        "3. Join: Assemble using Continuous Join As You Go method, or whip stitch. Weave in ends.\n
+        "4. Border: 1 round single crochet around, 1 round double crochet stitch and finish with slip stich.\n,"
 
-patterns_listbox = tk.Listbox(content_frame, width=32, height= 18, font=("Arial", 9))
-patterns_listbox.pack(side="left",fill="y", padx=5)
+     )},
+     {"name: "Beehive Apline Scarf","
+     "type": "Scarf",
+     "hook": "5.0 mm",
+     "gauge":(
+         "SIZE: 22 cm width x 220 cm length\n"
+         "MATERIALS: 5-6 balls of 50g Alpaca / Wool blend, 5.0 mm hook\n\n"
+         "INSTRUCTIONS: \n"
+         "1. Ribbed Edge: Chain 11. Work 10 slip stich in BLO for 53 rows\n"
+         "2. Body: Work 31 Double Crochet evenly along long edge of ribbing.\n"
+         "3.Alpine Pattern: Alternate 1 row single crochet with 1 row fpdc.\n"
+         "4. Repeat until measeures 210 cm."
+         "5. End with 53 rows of 10 slip stich in BLO to mirror start"
+     )},
+     {"name": "Snuggle Bunny Amigurumi",
+      "type": "Toy",
+      "hook": "6.0 mm",
+      "gauge": "Tight tension to prevent stuffing from showing.",
+      "guide": (
+          "SIZE: Approx 36 cm soft plus toy\n"
+          "MATERIALS: Snuggle yarn (130g), 16 mm eyes, stuffing\n\n"
+        "HEAD INSTRUCTIONS:\n"
+        "Round 1: Magic Ring  6 single crochet.\n"
+        "Round 2: 2 Single crochet in each stich around (12 stich).\n"
+        "Round 3-7: Increase by 6 stich each round up to 42 stich.\n"
+        "Round 8-12: Single chrochet on 42 stiches. Insert 16mm eyes betrween rows 7-8.\n"
+        "Round 13-18: Decrease by 6 stich every round (*5 single crochet, single crochet 2 together)\n"
+        "Stuff Firmly, close opening and sew ears and body."
+      )},
+    {
+        "name": "Classic Baby Raglan Frock",
+        "type": "Dress",
+        "hook": "3.5 mm",
+        "gauge": "20 dc = 10 cm",
+        "guide": (
+            "SIZE: 3 to 6 months (Chest: 44 cm)\n"
+            "MATERIALS: DK baby yarn (150g), 3 small buttons\n\n"
+            "INSTRUCTIONS:\n"
+            "1. Ch 74. Divide: Back (22 sts), Sleeves (12 each), Front (24 sts).\n"
+            "2. Yoke: Increase [1 dc, ch 2, 1 dc] at 4 raglan corners each row.\n"
+            "3. Underarm: Split sleeves, ch 4 under armhole, work body.\n"
+            "4. Skirt: Work V-stitches ([1 dc, ch 1, 1 dc]) for 25 cm.\n"
+            "5. Border: Finish hem with shell stitches."
+        )
+    }
+]
 
-# display box picture and instructions
-display_frame = tk.Frame(content_frame, bd = 1, relief = "sunken", bg="#ffffff")
-display_frame.pck(side = "right", fill= "both", padx =5)
 
-image_label = tk.label(display_frame, text = "[Select a pattern to view tutorial.]",bg= "#ffffff", font=("Arial", 10, "italic"))
-image_label.pack(pady=6)
-
-guide_text = tk.Text(display_frame, wrap= "word", width = 42, height= 14, font = ("Arial", 9), bd = 0, bg = "#ffffff")
-guide_text.pack(fill="both", expand=True, padx = 8, pady = 4)
-current_photo = None
-
-def pattern_details(event = None):
-# Will trigger when the ijuser will click the pattern in the list 
-    global current_photo
-    selected_indices = patterns_listbox.curselection()
-    if not selected_indices:
-        return
-    chosen_title = patterns_listbox.get(selected_indices[0])
-
-# For finding the matching tutorials in the list 
-    chosen_pattern = None
-    for p in storage.patterns:
-        if p["name"]in choosen_title:
-            chosen_pattern = p
-            break
-
-    if chosen_pattern:
-        guide_text.delete("1.0, tk.END")
-        header = f"==={chosen_pattern['name'].upper()}===\n"
-        header +=f"Type:{chosen_pattern['type']} | Hook: {chosen_pattern['hook']}\n"
-        header += f"Gauge: {chosen_pattern['gauge']}\n"
-        header += f"-" *40 +"\n\n"
-        guide_text.insert(tk.END, header + chosen_pattern["guide"].lower().replace(" ", "_") + "+png")
-        try:
-            current_photo = tk.PhotoImage(file = image_filename)
-            imege_label.config(image = current_photo, text = "")
-        except Exception as e:
-            image_label.config(image="", text=f"[ 📷 {chosen_pattern['name']} ]", font=("Arial", 11, "bold"), fg="#2c3e50")
-
-
-refresh_project_listbox()
-if __name__ =="__main__":
-    root.mainloop()
 
