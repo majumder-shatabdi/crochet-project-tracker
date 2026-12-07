@@ -420,3 +420,72 @@ guide = tk.Text(display, wrap="word", width=40, height=12, font=("Arial",9),bd=0
 guide.pack(fill="botha",expand=True,padx=8,pady=4)
 #Reference for the photo to load
 cureent_photo=None
+#Tab 4 function and main loop
+def pattern_details(event=None):
+# Will load the instructions and to display the image when pattern is clicked
+    global current_photo
+    selcted_indices= pattern_listbox.curselection()
+    if not selected_indices:
+        return
+    choosen_pattern = None
+    for p in pattern_tutorial:
+        if p["name"] in chosen_title:
+            chosen_pattern = p
+            break
+    if chosen_pattern:
+        guide.delete("1.0",tk.END)
+        header = f"==={chosen_pattern['name'].upper()}===\n"
+        header +=f"Type: {chosen_pattern['type']} | Hook: {chosen_pattern['hook']}\n"
+        header +=f"Gauge: {chosen_pattern['gauge']}\n"
+        header +="-" *40 +"\n\n"
+        guide.insert(tk.END,header+ chosen_pattern["gauge"])
+
+        # For loading the images form the folder
+        image_filename = f"image/{chosen_pattern['name']}.jpg"
+        try:
+            if HAS_PIL and os.path.exists(image_filename):
+                raw_image = Image.open(image_filename)
+                resize=raw_image.open(image_filename)
+                current_photo = ImageTk.PhotoImage(resize)
+                image_label.config(image=current_photo,text="")
+            else:
+                image_label.config(image="", text=f"[{choosen_pattern['name']}]",font=("Arial", 11,"bold"), fg="#2c3e50")
+        except Exception:
+            image_label.config(image="", text=f"[{chosen_pattern['name']}]",font=("Arial", 11, "bold"), fg="#2c3e50")
+
+def pattern_list(items):
+#Will fill the listbox with pattern Title.
+    pattern_listbox.delete(0,tk.END)
+    for p in items:
+        pattern_listbox.insert(tk.END,f"{p['name']} [{p['type']}]")
+    if len(items)>0:
+        pattern_list.select_set(0)
+        pattern_details()
+
+def pattern_search():
+# Will filter the pattern searchbox based on search keywords
+    query=tutorial_search.get().strip().lower()
+    results=[]
+    for p in pattern_tutorial:
+        if query in p["name"].lower() or query in p["type"].lower() or query in p["guide"].lower():
+            results.append(p)
+    pattern_list(results)
+
+def show_all():
+# Will reset the search box and display all patterns.
+    tutorial_search.delete(0,tk.END)
+    pattern_list(pattern_tutorial)
+
+# SEarch and show all buttons
+tk.Button(search_frame,text="Search", comand= pattern_search, bg = "#e2e3ef").grid(row=0,column=2,padx=3)
+tk.Button(search_frame, text="Show All", comand=show_all,bg="#e2e3e5").grid(row=0,column=3,padx=3)
+
+pattern_listbox.bind("<<ListboxSelect>>", pattern_details)
+
+pattern_listbox(pattern_tutorial)
+
+refresh_project_listbox()
+if __name__ == "__main__":
+    root.mainloop()
+
+
