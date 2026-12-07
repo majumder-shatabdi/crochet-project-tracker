@@ -38,5 +38,15 @@
         "status": "In Progress",
         "hook_size": "5.5 mm",
         "notes": "Size M (72 sts cast on). Finished 7 horizontal stripes. Next: diagonal decrease rounds."
+    },
+    {
+        "project_id": "5",
+        "name": "Bootie",
+        "craft_type": "Baby show",
+        "target_rows": 18,
+        "current_row": 18,
+        "status": "Completed",
+        "hook_size": "4.0 mm",
+        "notes": "Youtube tutorial"
     }
 ]

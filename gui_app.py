@@ -397,7 +397,7 @@ tutorial_title.pack(pady=4)
 
 # Search bar frame to search pattern
 search_frame = tk.Frame(tab_patterns)
-search_frame.ppack(pady=3)
+search_frame.pack(pady=3)
 tk.Label(search_frame, text="Search Pattern:").grid(row=0, column=0, padx=4)
 tutorial_search =tk.Entry(search_frame, width = 20)
 tutorial_search.grid(row=0, column=1, padx=4)
@@ -417,36 +417,40 @@ image_label.pack(pady=6)
 
 # Text box that will show the instructions
 guide = tk.Text(display, wrap="word", width=40, height=12, font=("Arial",9),bd=0, bg="#ffffff")
-guide.pack(fill="botha",expand=True,padx=8,pady=4)
+guide.pack(fill="both",expand=True,padx=8,pady=4)
 #Reference for the photo to load
-cureent_photo=None
+current_photo=None
 #Tab 4 function and main loop
 def pattern_details(event=None):
 # Will load the instructions and to display the image when pattern is clicked
     global current_photo
-    selcted_indices= pattern_listbox.curselection()
+    selected_indices= pattern_listbox.curselection()
     if not selected_indices:
         return
+    
+    chosen_title=pattern_listbox.get(selected_indices[0])
+
     choosen_pattern = None
     for p in pattern_tutorial:
         if p["name"] in chosen_title:
             chosen_pattern = p
             break
+
     if chosen_pattern:
         guide.delete("1.0",tk.END)
         header = f"==={chosen_pattern['name'].upper()}===\n"
         header +=f"Type: {chosen_pattern['type']} | Hook: {chosen_pattern['hook']}\n"
         header +=f"Gauge: {chosen_pattern['gauge']}\n"
         header +="-" *40 +"\n\n"
-        guide.insert(tk.END,header+ chosen_pattern["gauge"])
+        guide.insert(tk.END,header+ chosen_pattern["guide"])
 
         # For loading the images form the folder
-        image_filename = f"image/{chosen_pattern['name']}.jpg"
+        image_filename = f"images/{chosen_pattern['name']}.jpg"
         try:
             if HAS_PIL and os.path.exists(image_filename):
                 raw_image = Image.open(image_filename)
-                resize=raw_image.open(image_filename)
-                current_photo = ImageTk.PhotoImage(resize)
+                resize_img=raw_image.resize(150,150)
+                current_photo = ImageTk.PhotoImage(resize_img)
                 image_label.config(image=current_photo,text="")
             else:
                 image_label.config(image="", text=f"[{choosen_pattern['name']}]",font=("Arial", 11,"bold"), fg="#2c3e50")
@@ -459,7 +463,7 @@ def pattern_list(items):
     for p in items:
         pattern_listbox.insert(tk.END,f"{p['name']} [{p['type']}]")
     if len(items)>0:
-        pattern_list.select_set(0)
+        pattern_listbox.select_set(0)
         pattern_details()
 
 def pattern_search():
@@ -477,12 +481,12 @@ def show_all():
     pattern_list(pattern_tutorial)
 
 # SEarch and show all buttons
-tk.Button(search_frame,text="Search", comand= pattern_search, bg = "#e2e3ef").grid(row=0,column=2,padx=3)
-tk.Button(search_frame, text="Show All", comand=show_all,bg="#e2e3e5").grid(row=0,column=3,padx=3)
+tk.Button(search_frame,text="Search", command= pattern_search, bg = "#e2e3ef").grid(row=0,column=2,padx=3)
+tk.Button(search_frame, text="Show All", command=show_all,bg="#e2e3e5").grid(row=0,column=3,padx=3)
 
 pattern_listbox.bind("<<ListboxSelect>>", pattern_details)
 
-pattern_listbox(pattern_tutorial)
+pattern_list(pattern_tutorial)
 
 refresh_project_listbox()
 if __name__ == "__main__":
