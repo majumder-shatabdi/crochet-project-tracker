@@ -152,7 +152,8 @@ def calculate_cardigan_neck(
             "right_front": right_front,
             "left_shoulder": left_shoulder,
             "right_shoulder": right_shoulder,
-            "total_chains": back + left_front + right_front + left_shoulder + right_shoulder 
+            "total_chains": back + left_front+right_front+left_shoulder+right_shoulder,
+            "total": back + left_front + right_front + left_shoulder + right_shoulder 
         }
 
 # 5. Time estimation 

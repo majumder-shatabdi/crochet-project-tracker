@@ -85,10 +85,13 @@ entry_notes.grid(row=4, column=1, padx=5, pady=3)
 def refresh_project_listbox():
 # Will clear and reload the projects into the visual list.
     project_listbox.delete(0, tk.END)
-    for p in project_list:
+    for index, p in enumerate(project_list, start=1):
+        p.project_id =str(index)
         progress= p.get_progress_percentage()
         display_text = f"[{p.project_id}] {p.name} ({p.craft_type}) - Row: {p.current_row}/{p.target_rows} ({progress:.1f}%) [{p.status}]"
         project_listbox.insert(tk.END, display_text)
+
+    storage.save_projects(project_list)
 
 def add_p_click():
 # Will read the input box ,create new projects, saves and refreash screen.
@@ -324,7 +327,7 @@ pattern_tutorial=[
         "SIZE: Small (49 cm), Medium (55 cm), Large (61 cm)\n"
         "MATERIALS: Brushed Alpaca (50g = 110 m), 5.5 mm hook\n\n"
         "INSTRUCTIONS:\n"
-        "1. Cast-on: Chain 64 / 72 / 80 in color A. JOin in round with slip stich.\n"
+        "1. Cast-on: Chain 64 / 72 / 80 in color . JOin in round with slip stich.\n"
         "2. Work single crochet in spiral for 7 horizontal stripes (approx 13 cm).\n"
         "3. Decrease round: Decrease 2 stiches evenly = 62 / 68 / 78 stiches \n"
         "4. Crown: Work *2 single crochet together* in marked stripes until 6 stices remain.\n"
@@ -430,7 +433,7 @@ def pattern_details(event=None):
     
     chosen_title=pattern_listbox.get(selected_indices[0])
 
-    choosen_pattern = None
+    chosen_pattern = None
     for p in pattern_tutorial:
         if p["name"] in chosen_title:
             chosen_pattern = p
@@ -438,24 +441,29 @@ def pattern_details(event=None):
 
     if chosen_pattern:
         guide.delete("1.0",tk.END)
-        header = f"==={chosen_pattern['name'].upper()}===\n"
+        header = f"{chosen_pattern['name'].upper()}\n"
         header +=f"Type: {chosen_pattern['type']} | Hook: {chosen_pattern['hook']}\n"
         header +=f"Gauge: {chosen_pattern['gauge']}\n"
-        header +="-" *40 +"\n\n"
+        header +="-" *60 +"\n\n"
         guide.insert(tk.END,header+ chosen_pattern["guide"])
 
         # For loading the images form the folder
-        image_filename = f"images/{chosen_pattern['name']}.jpg"
+        base= os.path.dirname(os.path.abspath(__file__))
+        image_filename = os.path.join(base,"images",f"{chosen_pattern['name']}.jpg")
         try:
             if HAS_PIL and os.path.exists(image_filename):
                 raw_image = Image.open(image_filename)
-                resize_img=raw_image.resize(150,150)
+                
+                resize_img = raw_image.resize((200, 200))
                 current_photo = ImageTk.PhotoImage(resize_img)
-                image_label.config(image=current_photo,text="")
+                image_label.config(image=current_photo, text="")
+               
+                image_label.image = current_photo
             else:
-                image_label.config(image="", text=f"[{choosen_pattern['name']}]",font=("Arial", 11,"bold"), fg="#2c3e50")
-        except Exception:
-            image_label.config(image="", text=f"[{chosen_pattern['name']}]",font=("Arial", 11, "bold"), fg="#2c3e50")
+                image_label.config(image="", text=f"[{chosen_pattern['name']}]", font=("Arial", 11, "bold"), fg="#2c3e50")
+        except Exception as e:
+            print("Image loading error:", e)
+            image_label.config(image="", text=f"[{chosen_pattern['name']}]", font=("Arial", 11, "bold"), fg="#2c3e50")
 
 def pattern_list(items):
 #Will fill the listbox with pattern Title.

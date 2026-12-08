@@ -1,6 +1,6 @@
 [
     {
-        "project_id": "101",
+        "project_id": "1",
         "name": "Baby Blanket",
         "craft_type": "Blanket",
         "target_rows": 40,
@@ -11,26 +11,16 @@
     },
     {
         "project_id": "2",
-        "name": "Muffler",
-        "craft_type": "Scarf",
-        "target_rows": 50,
-        "current_row": 0,
-        "status": "In Progress",
-        "hook_size": "4",
-        "notes": "Its custom made from youtube tutorial"
-    },
-    {
-        "project_id": "1",
         "name": "Snuggle Bunny Amigurumi",
         "craft_type": "Toy",
         "target_rows": 18,
-        "current_row": 13,
-        "status": "In Progress",
+        "current_row": 18,
+        "status": "Completed",
         "hook_size": "6.0 mm",
         "notes": "Head complete up to row 12. Insert 16mm safety eyes between rows 7-8 before closing."
     },
     {
-        "project_id": "2",
+        "project_id": "3",
         "name": "Mellow Brushed Beanie",
         "craft_type": "Hat",
         "target_rows": 30,
@@ -40,13 +30,13 @@
         "notes": "Size M (72 sts cast on). Finished 7 horizontal stripes. Next: diagonal decrease rounds."
     },
     {
-        "project_id": "5",
-        "name": "Bootie",
-        "craft_type": "Baby show",
-        "target_rows": 18,
-        "current_row": 18,
-        "status": "Completed",
+        "project_id": "4",
+        "name": "Key chain",
+        "craft_type": "present",
+        "target_rows": 10,
+        "current_row": 0,
+        "status": "In Progress",
         "hook_size": "4.0 mm",
-        "notes": "Youtube tutorial"
+        "notes": "Small project"
     }
 ]
