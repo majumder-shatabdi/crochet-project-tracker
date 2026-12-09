@@ -273,7 +273,7 @@ tk.Button(blanket_frame, text="Calculate", command =calculator_blanket, bg ="#e2
 # Cardigan neck split calculator
 cardigan_frame = tk.LabelFrame(tab_calculator,text="Cardigan Neck Split (Preserving the base chain)", font=("Arial", 10, "bold"), padx=10, pady=5)
 cardigan_frame.pack(fill="x", padx= 15, pady= 5) 
-tk.Label(cardigan_frame,text="Base chains (min 30): ").grid(row=0,column=0,padx=3,pady=2)
+tk.Label(cardigan_frame,text="Base chains: ").grid(row=0,column=0,padx=3,pady=2)
 calculate_cardigan_chain = tk.Entry(cardigan_frame, width= 8)
 calculate_cardigan_chain.grid(row=0, column= 1, padx=3, pady=2)
 
@@ -284,7 +284,7 @@ def calculator_cardigan():
         chains= int(calculate_cardigan_chain.get().strip())
         result = calculate_cardigan_neck(chains)
         cardigan_result_lbl.config(
-            text=f"Back: {result['back']} st | Front : {result['left_front']} & {result['right_front']} st | Shoulders: {result['left_shoulder']}| Total: {result['total']}"
+            text=f"Back: {result['back']} st | Front : {result['left_front']} & {result['right_front']} st | Shoulders: {result['left_shoulder']}| Total: {result['chains']}"
         )
     except ValueError as e:
         messagebox.showerror("Calculation Error:" , str(e))

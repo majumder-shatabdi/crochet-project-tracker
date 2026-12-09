@@ -1,5 +1,5 @@
 import pytest
-from core import calculate_blanket_yarn
+from main import calculate_blanket_yarn
 #(90" x 108") Blanket with 4" x 4" granny squares and 50 gram milk cotton yarn balls
 result = calculate_blanket_yarn(90.0,108.0)
 assert result["blanket_area_sq_in"] == 9720.0
@@ -22,7 +22,7 @@ def test_blanket_rejects_npositive():
     with pytest.raises(ValueError):
         calculate_blanket_yarn(36.0, 48.0, square_weight_grams=-4.0)
 # Test 3
-from core import calculate_blanket_yarn, calculate_cardigan_neck
+from main import calculate_blanket_yarn, calculate_cardigan_neck
 
 def test_cardigan_neck():
 # The stnadard measurement taken from youtube
@@ -51,7 +51,7 @@ def test_cardigan_neck_nonpositive_value():
         calculate_cardigan_neck(0)
 
 
-from core import(
+from main import(
     calculate_gauge,
     adjust_stich,
     calculate_muffler_chain,

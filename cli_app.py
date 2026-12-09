@@ -1,8 +1,7 @@
 """
-In accordance with course guidelines for Assessment 1, generative AI 
-was used  as an assisted code reviewer to find out errors in the code specially the spacing problems spelling mistakes special characters brackets
+In accordance with course guidelines for Assessment 1, I used generative AI as an assisted code reviewer to find out errors in the code specially the spacing problems spelling mistakes special characters brackets
 which are difficult to find out with naked eyes. All implementation 
-decisions, logic, and testing were written and verified by the student.
+decisions, logic, and testing were written and verified by me.
 """
 
 import storage
@@ -20,14 +19,14 @@ from main import(
     estimate_crafting_time
 )
 def show_menu():
-#Will print the menu iption on the screen.
+# Will print the menu oiption on the screen.
     print("\n" + "=" *40)
-    print("      Stichcraft Crochet Assistant")
+    print("      Stitchcraft Crochet Assistant")
     print("=" * 40)
     print("1. View all the Projects")
     print("2. Add a new Project")
     print("3. Use the Row Counter with Undo or Redo")
-    print("4.Sort the Projects based on alphabets or row count.")
+    print("4. Sort the Projects based on alphabets or row count.")
     print("5. Use Crochet Calculators.")
     print("6. Save and Exit")
     print("=" *40)
@@ -46,8 +45,8 @@ def view_all_projects(projects_list):
 def add_new_project(projects_list):
 # Asks user for details to create a new project."
     print("\n Create a new project")
-    name = input("enter project name:")
-    craft_type = input("Enter craft type like blanket, scarf, hat etc. :")
+    name = input("Enter project name:").strip()
+    craft_type = input("Enter craft type like blanket, scarf, hat etc. :").strip()
 # Safe number input to target the number of rows
     try:
         target_rows = int(input("Enter target number of rows:"))
@@ -104,10 +103,10 @@ def row_counter(project_list):
         progress= selected_project.get_progress_percentage()
         print("\n" + "-" * 35)
         print(f"Project: {selected_project.name}")
-        print(f"Current Row: {selected_project.current_row}/ {selected_project.target_rows}({progress: .1f%})")
+        print(f"Current Row: {selected_project.current_row}/ {selected_project.target_rows}({progress: .1f}%)")
         print(f"Status: {selected_project.status}")
         print("-" * 35)
-        print("[+] Add Row | [-] Minus Row | [u] Undo | [r] Redo | [b] Back to meain menu")
+        print("[+] Add Row | [-] Minus Row | [u] Undo | [r] Redo | [b] Back to main menu")
         action = input("Action: ").strip().lower()
         if action == "+":
             new_count = selected_project.increase_row()
@@ -120,7 +119,7 @@ def row_counter(project_list):
             print(f"-> Action Undone! Restored to row {new_count}.")
         elif action == "r":
             new_count = selected_project.new_row()
-            print(f"-> Action Redone! Moved forward to row{new_count}.")
+            print(f"-> Action Redone! Moved forward to row {new_count}.")
         elif action == "b":
             storage.save_projects(project_list)
             print("\nRow progress saved. Returning to main menu.")
@@ -160,7 +159,7 @@ def search_sort_menu(projects_list):
 def calculator():
 # This menu will allow user to run the calculations of crochet.
     while True:
-        print("\n" + "" *40)
+        print("\n" + "=" *40)
         print("    Crochet Calculators")
         print("=" * 40)
         print("1.Granny Square Blanket Calculator")
@@ -186,7 +185,7 @@ def calculator():
             print(" Cardigan Neck Split Calculator ")
             try:
                 chain = int(input("Enter total neck foundation chains :"))
-                result = calculate_cardigan_neck
+                result = calculate_cardigan_neck(chain)
                 print(f"Back: {result['back']} stiches")
                 print(f"Left Front: {result['left_front']} stiches")
                 print(f"Right Front: {result['right_front']} stiches")
@@ -240,7 +239,7 @@ def main():
     projects_list = storage.load_projects()
     while True:
         show_menu()
-        choice = input("Please choose an option ( 1 - 5 )").strip()
+        choice = input("Please choose an option ( 1 - 6 )").strip()
         if choice == "1":
             view_all_projects(projects_list)
         elif choice == "2":
@@ -256,6 +255,6 @@ def main():
             print("\nAll projects are saved safely. Goodbye and Happy Crafting!")
             break
         else:
-            print("\nInvalid choice! PLease type a Number from 1 to 5.")
+            print("\nInvalid choice! PLease type a Number from 1 to 6.")
 if __name__ == "__main__":
         main()
