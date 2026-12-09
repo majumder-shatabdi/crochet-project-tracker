@@ -14,14 +14,13 @@ import os
 import tkinter as tk
 from tkinter import ttk, messagebox
 import storage
-from main import(
-calculate_blanket_yarn,
-calculate_cardigan_neck,
-calculate_gauge,
-calculate_muffler_chain,
-estimate_crafting_time
+
+from main import (
+    calculate_blanket_yarn,
+    calculate_cardigan_neck,
+    estimate_crafting_time
 )
-from models import Project
+from models import Project, search_projects, bubble_sort_name, bubble_sort_project_row
 try:
     from PIL import Image, ImageTk
     HAS_PIL = True
@@ -30,7 +29,7 @@ except ImportError:
 # Setup and data loading
 root = tk.Tk()
 root.title("StichCraft - Crochet Assistant")
-root.geometry("650x550")
+root.geometry("720x650")
 # For loding the existing saved projects
 project_list = storage.load_projects()
 # Tab Navigation Notebook
@@ -52,7 +51,8 @@ title.pack(pady=5)
 # Visual listbox of projects
 project_listbox = tk.Listbox(tab_projects, height = 7, width= 70, font= ("Courier", 9))
 project_listbox.pack(padx=10, pady= 5)
-
+project_search_frame =tk.Frame(tab_projects)
+project_search_frame.pack(pady=5)
 separator_project = ttk.Separator(tab_projects, orient = "horizontal")
 separator_project.pack(fill = "x", padx = 15, pady= 10)
 from_title = tk.Label(tab_projects, text = "Create New Project", font= ("Arial", 12,"bold"))
@@ -151,6 +151,39 @@ def delete_p_click():
         refresh_project_listbox()
         dropdown_refresh()
         messagebox.showinfo("Deleted", f"Project '{target_project.name}' has been deleted.")
+
+def search_gui():
+    term = entry_search.get().strip()
+    results = search_projects(project_list, term)
+    project_listbox.delete(0,tk.END)
+    # Refresh listbox with search results
+    
+    for p in results:
+        progress = p.get_progress_percentage()
+        display_text = f"[{p.project_id}] {p.name} ({p.craft_type}) - Row: {p.current_row}/{p.target_rows} ({progress:.1f}%) [{p.status}]"
+        project_listbox.insert(tk.END, display_text)
+def show_all_gui():
+    entry_search.delete(0,tk.END)
+    refresh_project_listbox()
+
+
+def sort_name():
+    global project_list
+    project_list = bubble_sort_name(project_list)
+    refresh_project_listbox()
+def sort_row():
+    global project_list
+    project_list = bubble_sort_project_row(project_list)
+    refresh_project_listbox()
+
+entry_search = tk.Entry(project_search_frame, width=20)
+entry_search.grid(row=0, column=0, padx=5)
+
+tk.Button(project_search_frame, text="Search", command=search_gui, bg="#e2e3e5").grid(row=0, column=1, padx=2)
+tk.Button(project_search_frame, text="Show All", command=show_all_gui, bg="#e2e3e5").grid(row=0, column=2, padx=2)
+tk.Button(project_search_frame, text="Sort by Name", command=sort_name, bg="#e2e3e5").grid(row=0, column=3, padx=2)
+tk.Button(project_search_frame, text="Sort by Row", command=sort_row, bg="#e2e3e5").grid(row=0, column=4, padx=2)
+
 
 #4. For attaching button comand and run
 button = tk.Button(tab_projects, text="Add Project", font=("Arial", 10, "bold"), bg="#d1e7dd", command=add_p_click)
@@ -284,7 +317,7 @@ def calculator_cardigan():
         chains= int(calculate_cardigan_chain.get().strip())
         result = calculate_cardigan_neck(chains)
         cardigan_result_lbl.config(
-            text=f"Back: {result['back']} st | Front : {result['left_front']} & {result['right_front']} st | Shoulders: {result['left_shoulder']}| Total: {result['chains']}"
+            text=f"Back: {result['back']} st | Front : {result['left_front']} & {result['right_front']} st | Shoulders: {result['left_shoulder']}| Total: {result['total']}"
         )
     except ValueError as e:
         messagebox.showerror("Calculation Error:" , str(e))

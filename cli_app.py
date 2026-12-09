@@ -19,17 +19,19 @@ from main import(
     estimate_crafting_time
 )
 def show_menu():
-# Will print the menu oiption on the screen.
-    print("\n" + "=" *40)
+# Will print the menu options on the screen.
+    print("\n" + "=" * 40)
     print("      Stitchcraft Crochet Assistant")
     print("=" * 40)
     print("1. View all the Projects")
     print("2. Add a new Project")
-    print("3. Use the Row Counter with Undo or Redo")
-    print("4. Sort the Projects based on alphabets or row count.")
-    print("5. Use Crochet Calculators.")
-    print("6. Save and Exit")
-    print("=" *40)
+    print("3. Delete a Project")
+    print("4. Use the Row Counter with Undo or Redo")
+    print("5. Search or Sort Projects")
+    print("6. Use Crochet Calculators")
+    print("7. Free Pattern Tutorials & Guides")
+    print("8. Save and Exit")
+    print("=" * 40)
 def view_all_projects(projects_list):
 # Will show all existing projects in a list
     print("\n Your saved projects  ")
@@ -233,28 +235,120 @@ def calculator():
 
 
 
+def delete(projects_list):
+# This will allow user to delete a selected project from the saved project
+    print("\nDelete a selected project")
+    if len(projects_list) == 0:
+        print("No project is available to delete.")
+        return
+    
+    view_all_projects(projects_list)
+    delete_id = input("\nEnter the Project ID to delete (or press Enter to cancel): ").strip()
+    if delete_id == "":
+        return
+    target_index = None
+    for index, p in enumerate(projects_list):
+        if p.project_id == delete_id:
+            target_index = index
+            break
+    if target_index is None:
+        print(f"Error: Project ID '{delete_id}' not found.")
+        return
+    target = projects_list[target_index]
+    confirm = input(f"Are you sure you want to delete '{target.name}'? (y/n): ").strip().lower()
+    
+    if confirm == "y":
+        del projects_list[target_index]
+        
+        for i, p in enumerate(projects_list, start=1):
+            p.project_id = str(i)
+        storage.save_projects(projects_list)
+        print(f"Success: Project '{target.name}' has been deleted and updated.")
+    else:
+        print("Deletion cancelled.")
+
+# Free pattern data
+cli_patterns = [
+    {"name": "Mellow Brushed Beanie", 
+     "type": "Hat", 
+     "hook": "5.5 mm", 
+     "guide": "Cast on chain 64/72/80 in color A. Work single crochet spiral for 7 stripes (13 cm). Crown: Work *2 single crochet together* until 6 stiches remain."},
+
+    {"name": "Retro Circles Granny Blanket", 
+     "type": "Blanket", 
+     "hook": "5.0 mm", 
+     "guide": "Requires 80 squares (8x10 grid). "
+     "Square: 14x14 cm. Circle: Magic ring, 12 dc. Join using CJAYG."
+     },
+    {"name": "Beehive Alpine Scarf", 
+     "type": "Scarf", 
+     "hook": "5.0 mm", 
+     "guide": "Ribbed Edge: Chain 11, 10 slip stiches in BLO for 53 rows. Body: Alternate 1 row single crochet with 1 row fpdc (Alpine stitch) until 210 cm."
+     },
+    {"name": "Snuggle Bunny Amigurumi",
+     "type": "Toy",
+     "hook": "6.0 mm",
+     "guide": "Head: Magic ring, 6 single crochet. Increase to 42 stiches. Work even rows 8-12. Decrease by 6 stiches each round to close."
+     },
+    {"name": "Classic Baby Raglan Frock",
+     "type": "Dress",
+     "hook": "3.5 mm",
+     "guide": "Chain 74. Yoke: Increase [1 double crochet, chain 2, 1 double crochet] at 4 raglan corners. Skirt: Work V-stitches for 25 cm."}
+]
+
+def view_tutorials():
+#For Browsing free pattern guides and search by keyword in Comand line
+    while True:
+        print("\n" + "=" * 40)
+        print("    FREE PATTERN TUTORIALS & GUIDES")
+        print("=" * 40)
+        for i, pat in enumerate(cli_patterns, start=1):
+            print(f"{i}. {pat['name']} [{pat['type']}]")
+        print("6. Search Tutorials by Keyword")
+        print("7. Back to Main Menu")
+        print("=" * 40)
+
+        choice = input("Choose a pattern (1-7): ").strip()
+        if choice in ["1", "2", "3", "4", "5"]:
+            idx = int(choice) - 1
+            selected = cli_patterns[idx]
+            print(f"\n=== {selected['name'].upper()} ===")
+            print(f"Hook: {selected['hook']}\n{selected['guide']}")
+            input("\nPress Enter to return:")
+        elif choice == "6":
+            term = input("Enter search word: ").strip().lower()
+            matches = [p for p in cli_patterns if term in p["name"].lower() or term in p["type"].lower() or term in p["guide"].lower()]
+            for m in matches:
+                print(f"- {m['name']} [{m['type']}]: {m['guide']}")
+            input("\nPress Enter to continue...")
+        elif choice == "7":
+            break
 
 def main():
 # Main loop loading to show menu and projects
     projects_list = storage.load_projects()
     while True:
         show_menu()
-        choice = input("Please choose an option ( 1 - 6 )").strip()
+        choice = input("Please choose an option ( 1 - 8 )").strip()
         if choice == "1":
             view_all_projects(projects_list)
         elif choice == "2":
             add_new_project(projects_list)
-        elif choice == "3":
-            row_counter(projects_list)
+        elif choice=="3":
+            delete(projects_list)
         elif choice == "4":
-            search_sort_menu(projects_list)
+            row_counter(projects_list)
         elif choice == "5":
+            search_sort_menu(projects_list)
+        elif choice == "6":
             calculator()
-        elif choice =="6":
+        elif choice == "7":
+            view_tutorials()       
+        elif choice =="8":
             storage.save_projects(projects_list)
             print("\nAll projects are saved safely. Goodbye and Happy Crafting!")
             break
         else:
-            print("\nInvalid choice! PLease type a Number from 1 to 6.")
+            print("\nInvalid choice! PLease type a Number from 1 to 8.")
 if __name__ == "__main__":
         main()
