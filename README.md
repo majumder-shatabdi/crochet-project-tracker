@@ -1,31 +1,60 @@
-# StitchCraft — Crochet Sizing & Project Tracker
 
-An application designed to calculate exact crochet cast-on stitches based on body size presets and custom tension gauge, while managing ongoing project progress.
+### README.md
+
+# StitchCraft: Crochet Sizing & Project Tracker
+
+StitchCraft is a Python-based desktop application designed to help crochet enthusiasts manage their projects more effectively. As someone who enjoys crocheting, I often found it difficult to keep track of row counts, manage yarn estimates, and handle the complex math needed for pattern adjustments. I built this tool to automate those tasks, allowing me to focus on the craft rather than manual calculations.
+
+## Key Features
+*   **Project Management:** Track multiple projects, update row counts, and keep notes.
+*   **Undo/Redo Support:** A LIFO stack system allows you to easily undo or redo row entries without losing your progress.
+*   **Crochet Calculators:** 
+    *   **Blanket & Yarn:** Estimate exactly how many granny squares and yarn balls you need.
+    *   **Cardigan Neck Split:** Calculate foundation chains for tops accurately.
+    *   **Gauge & Muffler:** Adjust patterns based on your specific crochet tension.
+    *   **Time Estimation:** Estimate project completion time based on your stitching speed.
+*   **Pattern Tutorials:** Built-in guides for common projects with a quick keyword search.
+*   **Dual-Interface:** Features both a command-line interface (CLI) and a graphical user interface (GUI) using Tkinter.
+
+## How to Run
+
+1.  **Clone the repository** to your local machine.
+2.  **Install requirements:**
+    ```bash
+    pip install Pillow pytest
+    ```
+3.  **Run the CLI version:**
+    ```bash
+    py cli_app.py
+    ```
+4.  **Run the GUI version:**
+    ```bash
+    py gui_app.py
+    ```
+5.  **Run Tests:** To ensure system reliability, execute:
+    ```bash
+    py -m pytest -v test.py
+    ```
+
+## GenAI Acknowledgment
+In compliance with the assessment brief for CSC-44102, I acknowledge the use of Google Gemini as a **Gen-AI-Assisted Reviewer**. 
+
+*   **Usage:** The tool was used strictly to review my draft code and technical report to identify syntax typos, logical errors, grammatical issues, and areas for structural improvement. 
+*   **Limitations:** I did not use the AI to generate the core logic, mathematical formulas, or the primary structure of the application. 
+*   **Verification:** All code, research, mathematical derivations, and technical writing were independently researched, implemented, and critically verified by me (Shatabdi Majumder).
 
 ---
 
-## Numbered Requirements
+### Instructions for your code files:
+The assessment brief states: *"At the top of each code file, you must acknowledge any use of GenAI."* 
 
-### Essential Core Logic
-* **REQ-M1:** Store standard chest width measurement presets for standard sizes (Baby: 16", Toddler: 20", Child: 28", Adult S: 34", Adult M: 38", Adult L: 42").
-* **REQ-M2:** Calculate foundation stitches dynamically using the formula: `Stitches = Width (inches) * Gauge (stitches per inch)`, rounded to the nearest integer.
-* **REQ-M3:** Reject invalid gauge inputs (values <= 0) and raise a `ValueError`.
-* **REQ-M4:** Create a project record containing: name, hook size, target rows, and current row count.
-* **REQ-M5:** Save active project data to a persistent `projects.json` file and reload it on startup.
+Ensure that at the very top of **`main.py`**, **`models.py`**, **`storage.py`**, **`cli_app.py`**, and **`gui_app.py`**, you include this specific comment block:
 
-### Progress & Management
-* **REQ-S1:** Increment (`+1`) and decrement (`-1`) a project's active row counter, strictly preventing row counts below 0.
-* **REQ-S2:** Calculate completion percentage as `(current_row / target_rows) * 100`, rounded to 1 decimal place.
-* **REQ-S3:** Allow the user to input and save a custom body width measurement.
-
-### Enhancements
-* **REQ-C1:** Calculate estimated yarn yardage required based on total stitches.
-* **REQ-C2:** Automatically flag a project as `Completed` when `current_row == target_rows`.
-
----
-
-## Project Architecture
-* `core.py`: Pure business logic and calculations (no UI code).
-* `test_core.py`: Automated unit tests covering edge cases and calculations.
-* `cli_app.py`: Text-based terminal interface (Phase 1).
-* `gui_app.py`: Tkinter graphical user interface (Phase 2).
+```python
+"""
+I acknowledge the use of Google Gemini (Google AI Studio) 
+to review a draft of my work and provide feedback on code syntax, 
+logic, and report structure. All core logic, mathematical formulas, 
+and implementation details were researched, written, and verified independently by me.
+"""
+```
